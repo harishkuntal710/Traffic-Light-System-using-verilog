@@ -1,0 +1,13 @@
+
+flowchart TD
+    A["OFF"] -->|Enable = 1| B["RED"]
+    B -->|Timer reaches RED_TICKS| C["YELLOW"]
+    C -->|Timer reaches YELLOW_TICKS| D["GREEN"]
+    D -->|Timer reaches GREEN_TICKS| B
+    B -->|Enable = 0| A
+    C -->|Enable = 0| A
+    D -->|Enable = 0| A
+    A -->|Reset asserted| A
+    B -->|Reset asserted| A
+    C -->|Reset asserted| A
+    D -->|Reset asserted| A
