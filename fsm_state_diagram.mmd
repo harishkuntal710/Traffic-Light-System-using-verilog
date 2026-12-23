@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> OFF
+    OFF --> RED: enable = 1
+    RED --> YELLOW: timer_count >= RED_TICKS
+    YELLOW --> GREEN: timer_count >= YELLOW_TICKS
+    GREEN --> RED: timer_count >= GREEN_TICKS
+    RED --> OFF: enable = 0
+    YELLOW --> OFF: enable = 0
+    GREEN --> OFF: enable = 0
+    OFF --> OFF: enable = 0

@@ -1,0 +1,27 @@
+
+name: Icarus Verilog Simulation
+
+on:
+  push:
+    branches:
+      - main
+      - improve/rtl-testbench-documentation
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Run Verilog testbench
+        run: make test

@@ -1,0 +1,9 @@
+# Simulation outputs
+build/
+*.vcd
+*.out
+*.vvp
+
+# Editor / OS files
+.DS_Store
+.vscode/
